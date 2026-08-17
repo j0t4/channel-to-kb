@@ -1,0 +1,34 @@
+---
+type: overview
+title: "Roadmap & Coverage"
+description: "What this knowledge base covers, what is intentionally out of scope, and how it grows over time."
+tags: [meta, roadmap, coverage]
+updated: {{DATE}}
+---
+
+# Roadmap & Coverage
+
+## Coverage
+
+This bundle covers the [{{CHANNEL_NAME}}]({{CHANNEL_URL}}) catalog as of the last build. Exact counts are in [`raw/manifest.json`](raw/index.md) and the root [`index.md`](index.md) coverage banner.
+
+- **In scope:** long-form videos on the channel.
+- **Out of scope (by default):** YouTube **Shorts** and **livestreams**. Shorts are too brief to synthesize durable concepts from, and livestreams are long, loosely structured, and largely re-cover material from the edited long-form videos. The fetcher filters them with `--min-duration`; lower it if this channel's short videos are substantive.
+
+## Source of truth
+
+Transcripts are fetched from YouTube captions and written as immutable, timestamped `raw/<slug>.md` files with `raw/manifest.json` recording the video list, durations, publish dates, and any skips.
+
+## Growth model
+
+The canonical taxonomy (the set of concept/entity pages and their theme groupings in `scripts/taxonomy.json`) already exists, so adding newly published videos is incremental, not a rebuild:
+
+1. Re-run the fetcher with `--resume` to pull only videos not yet present.
+2. Ingest each new transcript per [`SCHEMA.md`](SCHEMA.md) §8: write its `sources/` page, then **extend existing** concept/entity pages (adding the new video under `## Sources`) and create new pages only for genuinely new, link-worthy ideas.
+3. `python scripts/build_indexes.py`, then `python scripts/lint.py` and `python scripts/validate.py`; append to [`log.md`](log.md).
+
+## Non-goals
+
+- Not a transcript search box or a vector database - the compiled wiki is the index.
+- Not a per-video blog - knowledge is synthesized across videos, one page per durable idea.
+- Not a course or a tutorial - it is a reference graph for agents and humans.

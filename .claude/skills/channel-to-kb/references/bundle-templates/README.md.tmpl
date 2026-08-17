@@ -1,0 +1,52 @@
+---
+type: overview
+title: "{{CHANNEL_NAME}} Knowledge Base"
+description: "An Open Knowledge Format (OKF) wiki mined from the {{CHANNEL_NAME}} YouTube catalog, built to be dropped next to any project as agent-ready reference."
+tags: [readme, overview]
+updated: {{DATE}}
+---
+
+# {{CHANNEL_NAME}} - Knowledge Base
+
+A synthesized, densely cross-linked knowledge base mined from [{{CHANNEL_NAME}}]({{CHANNEL_URL}})'s YouTube catalog. It is an [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog) (OKF v0.1) bundle and a Karpathy-style [LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): plain markdown + YAML frontmatter, navigated by index and relative links, no database and no embeddings required.
+
+**The point:** drop this folder next to your project and any coding agent can answer questions from these videos with citations back to the exact video and timestamp - zero integration, no RAG stack, no API keys.
+
+## What's inside
+
+- **`concepts/`** - the ideas, techniques, patterns, and mental models, each synthesizing every video that discusses it.
+- **`entities/`** - the tools, people, and organizations.
+- **`sources/`** - one summary page per video, with provenance to the raw transcript.
+- **`raw/`** - the immutable, timestamped transcripts (the source of truth).
+- **`index.md`** - start here (after `SCHEMA.md`). The compiled wiki *is* the search index.
+
+## Use it with an agent (copy-paste)
+
+```
+Use the {{CHANNEL_NAME}} knowledge base as a reference:
+
+1. Read `{{BUNDLE_NAME}}/index.md`, then `{{BUNDLE_NAME}}/SCHEMA.md`.
+   This is an Open Knowledge Format (OKF) bundle - a linked wiki of concepts and entities
+   mined from {{CHANNEL_NAME}}'s videos. Navigate it the OKF way: read the index, follow the
+   relative links into `concepts/`, `entities/`, and `sources/`, and open only the pages a
+   question needs. Do not load the whole folder.
+
+2. When I ask a question, answer from the knowledge base and cite the concept/entity pages
+   you used and the source video(s) they came from (each page ends with a `## Sources`
+   section listing the videos and timestamps). If something is not covered, tell me instead
+   of guessing.
+```
+
+## Maintaining it
+
+```bash
+python scripts/build_indexes.py    # regenerate every index.md from the taxonomy
+python scripts/lint.py             # OKF conformance, links, index coverage, orphans
+python scripts/validate.py         # citations, thin pages, leakage, graph health
+```
+
+See [`SCHEMA.md`](SCHEMA.md) for the full contract and [`roadmap.md`](roadmap.md) for scope and the growth model. Ingestion history is in [`log.md`](log.md).
+
+## License / provenance
+
+Knowledge is synthesized from publicly available YouTube videos by {{CHANNEL_NAME}}; each page cites its sources. Raw transcripts are included under `raw/` for provenance and auditability.

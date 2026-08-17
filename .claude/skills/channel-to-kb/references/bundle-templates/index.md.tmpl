@@ -1,0 +1,29 @@
+---
+okf_version: "0.1"
+---
+
+# {{CHANNEL_NAME}} - Knowledge Base
+
+> **Coverage:** _(regenerate this banner after each build: N videos, date range, concept/entity/source counts)_. This is an [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog) (OKF v0.1) bundle and a Karpathy-style LLM wiki: a synthesized, cross-linked graph of everything taught on [{{CHANNEL_NAME}}]({{CHANNEL_URL}}), navigable with no database and no embeddings.
+
+**If you are an agent:** read [SCHEMA.md](SCHEMA.md) for how this bundle is structured, then use this index to navigate. Follow the relative links into the pages a question needs; do not load the whole bundle. Every page ends with a `## Sources` section citing the video(s) and timestamps it came from, so you can always trace a claim back to the transcript. When you cannot answer from a page, say so rather than guessing.
+
+**If you are a human:** start with the [README](README.md), then browse by theme below.
+
+---
+
+## Navigate
+
+- **[Concepts](concepts/index.md)** - the ideas, techniques, patterns, and mental models.
+- **[Entities](entities/index.md)** - the tools, people, and organizations.
+  - [Tools & products](entities/tools/index.md) - [People](entities/people/index.md) - [Organizations](entities/organizations/index.md)
+- **[Sources](sources/index.md)** - one summary page per video, with provenance to the raw transcript.
+- **[Raw transcripts](raw/index.md)** - the immutable, timestamped source of truth.
+
+## Themes
+
+_(Replace this section after the build: one bullet per theme from `scripts/taxonomy.json`, each linking the 4-8 hub concepts an agent should enter through. This section is the product - invest in it.)_
+
+---
+
+_Maintained per [SCHEMA.md](SCHEMA.md). Validate with `python scripts/lint.py` and `python scripts/validate.py`. Ingestion history in [log.md](log.md); scope in [roadmap.md](roadmap.md)._

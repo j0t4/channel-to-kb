@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Knowledge bases built with this tool belong outside the repo, but ignore the
+# common local spots just in case.
+*-knowledge-base/
+testkb/
+
+# OS
+.DS_Store
+Thumbs.db
